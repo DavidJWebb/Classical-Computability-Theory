@@ -6,6 +6,7 @@ An AI-assisted Lean 4 library of classical results in computability theory.
 
 | Theorem | Lean declaration | Reference |
 | --- | --- | --- |
+| [Positive-measure basis theorem and random jump inversion](ClassicalComputabilityTheory/Theorems/DowneyMillerJumpInversion.lean) | `Computability.IsEffectivePi01Class.exists_jump_inversion`, `Computability.exists_random_jump_inversion` | [Downey and Miller (2006), Thm. 1 and Cor. 2](https://doi.org/10.1090/S0002-9939-05-07901-3) |
 | [Major Subset Theorem](ClassicalComputabilityTheory/Theorems/LachlanMajorSubset.lean) | `Set.exists_majorSubset` | [Lachlan (1968), p. 29](https://www.jstor.org/stable/1994768) |
 | [Low Basis Theorem](ClassicalComputabilityTheory/Theorems/LowBasis.lean) | `Computability.IsEffectivePi01Class.exists_low` | [Diamondstone, Dzhafarov and Soare (2010), Thm. 3.8][low] |
 | [Superlow Basis Theorem](ClassicalComputabilityTheory/Theorems/SuperlowBasis.lean) | `Computability.IsEffectivePi01Class.exists_superlow` | [Diamondstone, Dzhafarov and Soare (2010), Thm. 3.11][superlow] |
