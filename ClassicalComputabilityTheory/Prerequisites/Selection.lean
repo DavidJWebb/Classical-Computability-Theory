@@ -1,5 +1,5 @@
-import SuperlowBasis.TruthTable
-import SuperlowBasis.Compactness
+import ClassicalComputabilityTheory.Prerequisites.TruthTable
+import ClassicalComputabilityTheory.Prerequisites.Compactness
 
 /-!
 # Choosing a point by decisions about open sets

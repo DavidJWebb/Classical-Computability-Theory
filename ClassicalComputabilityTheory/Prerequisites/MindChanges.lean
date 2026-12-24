@@ -1,4 +1,5 @@
-import SuperlowBasis.Basis
+import ClassicalComputabilityTheory.Prerequisites.TruthTable
+import PaperLib.Computability.TuringDegree.JumpInversion
 import PaperLib.Computability.TuringDegree.MindChange
 
 /-!
@@ -9,7 +10,7 @@ The evaluator returns false on the all-false vector, so there is no
 extra change for initialization.
 -/
 
-open Filter Computability TauCeti.Approximation PaperLib.Approximation
+open Computability TauCeti.Approximation PaperLib.Approximation
 
 namespace SuperlowBasis
 
@@ -61,17 +62,3 @@ theorem HasDecisionTable.approximation {A : Set ℕ} (h : HasDecisionTable A) :
     exact h'.trans (changes_map_le hm (q x) s)
 
 end SuperlowBasis
-
-namespace Computability
-
-/-- The quantitative Superlow Basis Theorem with a computable approximation
-to A' that starts at zero and changes at most 2^(e+1) - 1 times on input e. -/
-theorem IsEffectivePi01Class.exists_superlow_with_bound {P : Set (ℕ → Bool)}
-    (hp : IsEffectivePi01Class P) (hne : P.Nonempty) :
-    ∃ A : Set ℕ, A.memBool ∈ P ∧ TruthTableReducible A.jump (∅ : Set ℕ).jump ∧
-      ∃ p : ℕ → ℕ → Bool, Computable₂ p ∧ (∀ e, p 0 e = false) ∧ Converges p A.jump.memBool ∧
-        HasMindChangeBound p (fun e ↦ 2 ^ (e+1) - 1) := by
-  obtain ⟨A, ha, ht⟩ := hp.exists_jump_table hne
-  exact ⟨A, ha, ht.tt, ht.approximation⟩
-
-end Computability

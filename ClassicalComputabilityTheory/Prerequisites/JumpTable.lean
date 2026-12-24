@@ -1,13 +1,11 @@
-import SuperlowBasis.Jump
-import SuperlowBasis.Selection
-import TauCeti.Computability.Jump.Low
+import ClassicalComputabilityTheory.Prerequisites.Jump
+import ClassicalComputabilityTheory.Prerequisites.Selection
 
 /-!
-# The Superlow Basis Theorem
+# Decision tables for jumps
 
 Apply the selection theorem for uniformly c.e. open sets to the
-halting sets of the diagonal oracle programs. We use PaperLib's Cantor
-space definition of an effective Π⁰₁ class and its finite truth tables.
+halting sets of the diagonal oracle programs.
 -/
 
 namespace Computability
@@ -50,20 +48,5 @@ theorem IsEffectivePi01Class.exists_jump_table {P : Set (ℕ → Bool)}
     rw [← he]
     exact Set.ext fun _ ↦ mem_jumpOpen_iff
   exact ⟨A, he.symm ▸ hx, hj ▸ ht⟩
-
-/-- **Superlow Basis Theorem**. Every nonempty effective Π⁰₁ class
-contains a real whose jump is truth-table reducible to the halting set. -/
-theorem IsEffectivePi01Class.exists_superlow {P : Set (ℕ → Bool)}
-    (hp : IsEffectivePi01Class P) (hne : P.Nonempty) :
-    ∃ A : Set ℕ, A.memBool ∈ P ∧ TruthTableReducible A.jump (∅ : Set ℕ).jump := by
-  obtain ⟨A, ha, ht⟩ := hp.exists_jump_table hne
-  exact ⟨A, ha, ht.tt⟩
-
-/-- The ordinary Low Basis Theorem follows by forgetting the use of a truth table. -/
-theorem IsEffectivePi01Class.exists_low {P : Set (ℕ → Bool)}
-    (hp : IsEffectivePi01Class P) (hne : P.Nonempty) :
-    ∃ A : Set ℕ, A.memBool ∈ P ∧ A.Low := by
-  obtain ⟨A, ha, ht⟩ := hp.exists_superlow hne
-  exact ⟨A, ha, Set.low_iff_jump_turingReducible.mpr ht.turingReducible_oracle⟩
 
 end Computability
