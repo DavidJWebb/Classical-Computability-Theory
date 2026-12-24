@@ -6,6 +6,7 @@ An AI-assisted Lean 4 library of classical results in computability theory.
 
 | Theorem | Lean declaration | Reference |
 | --- | --- | --- |
+| [Major Subset Theorem](ClassicalComputabilityTheory/Theorems/LachlanMajorSubset.lean) | `Set.exists_majorSubset` | [Lachlan (1968), p. 29](https://www.jstor.org/stable/1994768) |
 | [Low Basis Theorem](ClassicalComputabilityTheory/Theorems/LowBasis.lean) | `Computability.IsEffectivePi01Class.exists_low` | [Diamondstone, Dzhafarov and Soare (2010), Thm. 3.8][low] |
 | [Superlow Basis Theorem](ClassicalComputabilityTheory/Theorems/SuperlowBasis.lean) | `Computability.IsEffectivePi01Class.exists_superlow` | [Diamondstone, Dzhafarov and Soare (2010), Thm. 3.11][superlow] |
 
