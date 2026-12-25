@@ -1,6 +1,6 @@
 # Classical Computability Theory
 
-An AI-assisted Lean 4 library of classical results in computability theory.
+An AI-assisted Lean 4 library of (mainly) classical results in computability theory.
 
 ## Theorems
 
